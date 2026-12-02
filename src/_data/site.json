@@ -1,10 +1,14 @@
 {
   "name": "Julian Erskine",
+  "role": "Control Systems Engineer",
+  "url": "https://julianerskine.github.io",
+  "description": "Julian Erskine, control systems engineer in Stockholm: flight and propulsion control for electric hydrofoil vessels, and a PhD in quadrotor formation control.",
+  "image": "/images/headshot.jpg",
   "nav": [
     { "text": "Home", "url": "/" },
     { "text": "Projects", "url": "/projects/" },
+    { "text": "Publications", "url": "/publications/" },
     { "text": "Simulator", "url": "/simulator/" },
-    { "text": "Backend Demo", "url": "/backend-demo/" },
     { "text": "CV", "url": "/cv/" }
   ],
   "apiBase": "",
