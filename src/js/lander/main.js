@@ -20,12 +20,17 @@ const MAX_SEED = 0xffffffff;
 // New random seeds stay short enough to read and type.
 const randomSeed = () => Math.floor(Math.random() * 1e6);
 
-/** Wire a button group; returns a function that shows `value` as pressed. */
+/**
+ * Wire a button group; returns a function that shows `value` as pressed,
+ * along with the group's help text for it (`[data-help-for=id]`).
+ */
 function toggleGroup(id, onPick) {
   const buttons = document.querySelectorAll(`#${id} [data-value]`);
+  const helps = document.querySelectorAll(`[data-help-for="${id}"]`);
   for (const b of buttons) b.addEventListener("click", () => onPick(b.dataset.value));
   return (value) => {
     for (const b of buttons) b.setAttribute("aria-pressed", String(b.dataset.value === value));
+    for (const h of helps) h.hidden = h.dataset.value !== value;
   };
 }
 
@@ -86,9 +91,11 @@ function start() {
     }
   }
   // Switching environment mode applies from the next restart: the round
-  // being flown is already the seed in the box.
+  // being flown is already the seed in the box. The box is only editable
+  // in Reproducible; in Random it just shows the round's seed.
   const showEnv = toggleGroup("sim-env", (next) => {
     env = next;
+    seedInput.disabled = env === "random";
     showEnv(env);
   });
 
@@ -109,11 +116,7 @@ function start() {
   }
 
   // Entering a seed means wanting that environment: fly it now.
-  seedInput.addEventListener("change", () => {
-    env = "fixed";
-    showEnv(env);
-    restart();
-  });
+  seedInput.addEventListener("change", restart);
 
   const KEYMAP = {
     ArrowLeft: "left", a: "left", A: "left",

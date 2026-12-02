@@ -2,16 +2,39 @@
 layout: base.njk
 title: Home
 ---
-<img src="/images/headshot.jpg" alt="Julian Erskine" width="160" style="border-radius:8px;float:right;margin:0 0 1rem 1rem;">
-<h1>Hi, I'm Julian Erskine.</h1>
+<section class="intro">
+  <img class="headshot" src="/images/headshot.jpg" alt="Julian Erskine" width="150" height="150">
+  <div>
+    <h1>{{ site.name }}</h1>
+    <p class="role">{{ site.role }} · Stockholm</p>
+    <p>
+      Control and autonomy software for vehicles that fly: electric hydrofoil
+      ferries at Candela, and quadrotor formations during my PhD in robotics.
+    </p>
+  </div>
+</section>
 
-<p>
-  <em>Placeholder bio — replace with your real intro.</em>
-  I work on robotics; this site collects projects I've built and a couple of
-  fun interactive demos.
-</p>
-
-<p>
-  Have a look at <a href="/projects/">projects</a>, play with the
-  <a href="/simulator/">simulator</a>, or grab my <a href="/cv/">CV</a>.
-</p>
+<h2>Selected work</h2>
+<ul class="work">
+  <li>
+    <a href="/projects/#candela-p12">
+      <img src="/images/projects/candela-p12.jpg" alt="The Candela P-12 ferry flying on its hydrofoils" width="630" height="342">
+      <strong>Candela P-12 ferry</strong>
+      <span>Propulsion and flight control</span>
+    </a>
+  </li>
+  <li>
+    <a href="/projects/#quadrotor-formations">
+      <img src="/images/projects/formation-window.jpg" alt="Three quadrotors in formation flying through a window" width="848" height="699">
+      <strong>Quadrotor formations</strong>
+      <span>Decentralized MPC, PhD</span>
+    </a>
+  </li>
+  <li>
+    <a href="/projects/#aerial-manipulation">
+      <img src="/images/projects/cable-towed-system.jpg" alt="Three quadrotors carrying a cable-suspended payload" width="946" height="433">
+      <strong>Aerial manipulation</strong>
+      <span>Multi-drone transport</span>
+    </a>
+  </li>
+</ul>

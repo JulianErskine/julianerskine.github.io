@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   createSim, wrapAngle, STEP, GRAVITY, MAIN_THRUST, RCS_ACCEL, FUEL_MAX, MAIN_BURN, RCS_BURN,
-  PAD_WIDTH, FEET, SCALE,
+  PAD_WIDTH, FEET, SCALE, GROUND_PEAK, START_Y,
 } from "../src/js/lander/sim.js";
 import { rng } from "../src/js/lander/rng.js";
 
@@ -57,13 +57,13 @@ test("reset() without a seed replays the current one; it emits a reset event", (
   assert.deepEqual(sim.events, [{ type: "reset", seed: 7 }]);
 });
 
-test("worlds stay playable: ground in bounds, a flat pad inside the plane", () => {
+test("worlds stay playable: ground in bounds, a flat pad inside the plane, a start clear of the ground", () => {
   for (let seed = 0; seed < 300; seed++) {
     const { world, state } = createSim({ width: W, height: H, seed });
     assert.equal(world.ground.length, W + 1);
-    for (const g of world.ground) assert.ok(g >= H - 150 && g <= H - 18, `seed ${seed}: ground ${g}`);
+    for (const g of world.ground) assert.ok(g >= H - GROUND_PEAK && g <= H - 18, `seed ${seed}: ground ${g}`);
     assert.ok(world.padX - PAD_WIDTH / 2 >= 30 && world.padX + PAD_WIDTH / 2 <= W - 30, `seed ${seed}: pad at ${world.padX}`);
-    assert.ok(world.padY >= H - 100 && world.padY <= H - 40, `seed ${seed}: pad height ${world.padY}`);
+    assert.ok(world.padY >= H - 170 && world.padY <= H - 35, `seed ${seed}: pad height ${world.padY}`);
     // Flat under the whole pad (and a little past it).
     for (let x = Math.ceil(world.padX - PAD_WIDTH / 2 - 4); x <= world.padX + PAD_WIDTH / 2 + 4; x++) {
       assert.ok(Math.abs(world.ground[x] - world.padY) < 1e-3, `seed ${seed}: pad not flat at x=${x}`);
@@ -71,6 +71,10 @@ test("worlds stay playable: ground in bounds, a flat pad inside the plane", () =
     assert.equal(state.status, "flying");
     assert.equal(state.fuel, FUEL_MAX);
     assert.ok(state.x >= W * 0.3 && state.x <= W * 0.7);
+    assert.ok(state.y >= START_Y[0] && state.y <= START_Y[1], `seed ${seed}: start y ${state.y}`);
+    // Room to catch the fall before reaching any ground at all.
+    const clearance = Math.min(...world.ground) - (state.y + FOOT_DROP);
+    assert.ok(clearance >= 60, `seed ${seed}: starts ${clearance.toFixed(1)} px above the highest ground`);
   }
 });
 

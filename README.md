@@ -1,8 +1,7 @@
 # julianerskine.github.io
 
 My personal website, built with [Eleventy](https://www.11ty.dev/) and
-published via GitHub Pages. Currently a scaffold with placeholder content —
-real projects/bio/CV to follow.
+published via GitHub Pages.
 
 ## View the site
 
@@ -40,24 +39,30 @@ and publishes it automatically; there's no separate deploy command. See
 
 | Path | What |
 |---|---|
-| `.eleventy.js` | Eleventy config: `src/` -> `_site/`, passthrough copies, the projects collection |
+| `.eleventy.js` | Eleventy config: `src/` -> `_site/`, passthrough copies |
 | `src/_includes/base.njk` | The one shared layout (header, nav, footer) |
-| `src/_data/site.json` | Site name, nav links, social links |
+| `src/_data/site.json` | Site name, role, URL, default description and share image, nav links, social links |
 | `src/index.njk`, `src/404.njk` | Home page, 404 page |
-| `src/projects/` | Projects listing and one Markdown file per project |
+| `src/projects/index.njk` | Projects, all on one page, from the `projects` list in its front matter; images in `src/images/projects/` |
+| `src/publications/index.md` | Publications list |
+| `src/sitemap.njk`, `src/robots.njk` | `/sitemap.xml` (every page in `collections.all`) and `/robots.txt` |
 | `src/cv/index.njk` | CV page (the PDFs arrive at deploy time; see below) |
 | `src/simulator/index.njk` + `src/js/lander/` | The lunar lander simulator; [its README](src/js/lander/README.md) explains how it works |
 | `tools/lander-mpc/` | acados + Emscripten toolchain for the simulator's MPC autopilot (`make mpc`) |
-| `src/backend-demo/index.njk` + `src/js/backend-demo.js` | Page that `fetch()`es the separate [site-api](https://github.com/JulianErskine/site-api) backend |
+| `src/backend-demo/index.njk` + `src/js/backend-demo.js` | Page that `fetch()`es the separate [site-api](https://github.com/JulianErskine/site-api) backend. Not in the nav or sitemap until `apiBase` is set |
 | `src/css/style.css` | The one stylesheet |
 | `test/` | The test suite (`make test`), one `*.test.mjs` per area |
 
 ## Adding content
 
-- New project: add a Markdown file under `src/projects/` (see the existing
-  ones for the front matter shape). Shows up on `/projects/` automatically.
+- New project: add an entry to the `projects` list at the top of
+  `src/projects/index.njk`.
 - New page: add a `.njk`/`.md` file under `src/` with `layout: base.njk` in
-  its front matter.
+  its front matter. `description` becomes the page's meta description;
+  without one, `site.description` is used. Pages that shouldn't be in the
+  sitemap set `eleventyExcludeFromCollections: true`.
+- Missing photos and videos are marked with `<!-- PLACEHOLDER (Julian): … -->`
+  comments (invisible on the site).
 
 ## CV integration
 

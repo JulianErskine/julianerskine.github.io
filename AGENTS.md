@@ -9,9 +9,14 @@ live in each file's header comment, and an area's architecture lives in a
 
 Julian Erskine's personal site, source for `https://julianerskine.github.io/`.
 Built with [Eleventy](https://www.11ty.dev/) (11ty): Markdown/Nunjucks content,
-no client framework. Content is intentionally a scaffold with placeholder
-entries (projects, bio, CV) for now; the old hand-written-HTML site is gone
-from the working tree but recoverable from git history.
+no client framework. The old hand-written-HTML site is gone from the working
+tree but recoverable from git history (before commit `4ba182a`), including
+its project videos.
+
+Content is public and job-search-facing: never commit visible placeholder
+text. Mark missing photos/videos with an HTML comment
+`<!-- PLACEHOLDER (Julian): … -->` instead. Don't invent facts about Julian's
+work; stick to the CV, the papers and what he provides.
 
 ## Hosting and deploy
 
@@ -40,10 +45,10 @@ from the working tree but recoverable from git history.
 - New page: a `.njk` (or `.md`) file under `src/` with front matter
   `layout: base.njk` and a `title`. Eleventy derives the URL from the path
   (`src/foo/index.njk` -> `/foo/`).
-- New project: add `src/projects/<slug>.md` with front matter `title`,
-  `summary`, `tags` (list), `date`. The `projects` collection
-  (`.eleventy.js`) picks it up and lists it on `/projects/`, newest first.
-  Don't hand-edit the listing page.
+- Projects all live on one page: an entry in the `projects` list in the
+  front matter of `src/projects/index.njk` (thumbnail, one line of
+  where/when, one paragraph, optional links). No per-project subpages. The
+  home page's "Selected work" tiles link to entries by their `id`.
 - Site-wide nav and social links live in `src/_data/site.json`, not in
   templates.
 - Plain Eleventy and vanilla JS for interactive demos. Add a library only

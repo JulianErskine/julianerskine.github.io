@@ -1,20 +1,96 @@
 ---
 layout: base.njk
 title: Projects
+description: Control and autonomy projects by Julian Erskine, from electric hydrofoil ferries to quadrotor formations.
+# One entry per project, newest first. `id` is the anchor the home page links to.
+projects:
+  - id: candela-p12
+    title: Candela P-12 propulsion and flight control
+    meta: Candela, 2023–present
+    image: /images/projects/candela-p12.jpg
+    alt: The Candela P-12 ferry flying on its hydrofoils
+    text: >-
+      The P-12 is the world's first electric hydrofoil ferry. I own its
+      propulsion software and work on its flight control, from early sea trials
+      through rough-water validation to acceptance testing. I redesigned how the
+      multi-motor propulsion operates so it no longer depends on unreliable
+      sensors, lead root-cause investigations of field issues, and contributed
+      to the safety architecture and verification behind its regulatory
+      approval.
+  - id: autonomous-boat
+    title: Autonomous hydrofoiling boat
+    meta: Candela, 2022–2023
+    image: /images/projects/hydrofoil-autonomy-ui.jpg
+    alt: Test visualization interface for the autonomous vessel
+    text: >-
+      Planning and control software for an autonomous hydrofoiling vessel,
+      along with contributions to its software architecture, sensor selection
+      and prototype validation. I also built the simulation and automated test
+      framework that checks the perception, state estimation and control
+      algorithms in CI, and the tools for testing on the water: real-time
+      tester interfaces and virtual obstacles.
+  - id: quadrotor-formations
+    title: Vision-based quadrotor formations
+    meta: PhD, LS2N / École Centrale de Nantes, 2018–2021
+    image: /images/projects/formation-window.jpg
+    alt: Three quadrotors in formation flying through a window
+    text: >-
+      Drone formations usually rely on motion capture or GPS and a central
+      computer. In my PhD, each quadrotor instead holds the formation using its
+      own camera, which measures the direction to its neighbours. I developed
+      and flew decentralized controllers for fast formations, including a
+      visual MPC that also keeps neighbours in view and avoids collisions, and
+      used parallel-robot theory to find the formation shapes where such
+      control breaks down.
+    links:
+      - { text: Thesis, url: "https://theses.hal.science/tel-03699595" }
+      - { text: ICRA 2021, url: "https://doi.org/10.1109/ICRA48506.2021.9561304" }
+      - { text: T-RO 2024, url: "https://doi.org/10.1109/TRO.2023.3324198" }
+  - id: aerial-manipulation
+    title: Collaborative aerial manipulation
+    meta: LS2N, 2018–2021
+    image: /images/projects/cable-towed-system.jpg
+    alt: Three quadrotors carrying a cable-suspended payload
+    text: >-
+      Several drones can carry a payload too heavy for one, if they are
+      controlled as one system. For my M.Sc. thesis I built and flew a
+      three-quadrotor cable-towed system and developed tools to analyse the
+      forces and motions it can apply to its payload. In my PhD I worked on a
+      flying parallel robot, a platform carried by three drones on rigid legs,
+      controlled using only onboard measurements.
+    links:
+      - { text: Cable-towed system video, url: "https://youtu.be/UipyUgF82ZY" }
+      - { text: Flying parallel robot video, url: "https://youtu.be/s1on54vG_c8" }
+  - id: multirotor-platforms
+    title: Multirotor platforms
+    meta: LS2N, 2018–2021
+    image: /images/projects/quadrotor-identification.jpg
+    alt: A quadrotor during an identification flight
+    text: >-
+      I built several of the lab's multirotors and standardized their ROS and
+      PX4 software and hardware interfaces, so new projects could reuse the
+      same flight, communication and test setup. With colleagues, I also
+      identified the propeller coefficients and dynamic parameters of a
+      hovering quadrotor from flight data alone.
+    links:
+      - { text: RA-L 2020, url: "https://doi.org/10.1109/LRA.2020.2966393" }
 ---
 <h1>Projects</h1>
 
-<p>A running list of things I've built. Add a new one by dropping a markdown
-file in <code>src/projects/</code> — no HTML to copy.</p>
+<!-- PLACEHOLDER (Julian): video of the MPC formation experiments (old file: projects/videos/MPC_4_drones_2020_10_01.mp4 in git history before 4ba182a). -->
 
-<ul class="project-list">
-  {%- for project in collections.projects %}
-  <li class="project-card">
-    <h2><a href="{{ project.url }}">{{ project.data.title }}</a></h2>
-    <p>{{ project.data.summary }}</p>
-    {%- if project.data.tags %}
-    <p class="tags">{{ project.data.tags | join(", ") }}</p>
+{%- for p in projects %}
+<article class="project" id="{{ p.id }}">
+  <img src="{{ p.image }}" alt="{{ p.alt }}" loading="lazy">
+  <div>
+    <h2>{{ p.title }}</h2>
+    <p class="project-meta">{{ p.meta }}</p>
+    <p>{{ p.text }}</p>
+    {%- if p.links %}
+    <p class="project-links">
+      {%- for link in p.links %}<a href="{{ link.url }}">{{ link.text }}</a>{% if not loop.last %} · {% endif %}{% endfor -%}
+    </p>
     {%- endif %}
-  </li>
-  {%- endfor %}
-</ul>
+  </div>
+</article>
+{%- endfor %}

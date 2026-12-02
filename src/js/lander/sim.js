@@ -23,6 +23,12 @@ export const SAFE_VX = 20; // px/s
 export const SAFE_TILT = 0.2; // rad, ~11 degrees
 export const SAFE_SPIN = 0.8; // rad/s
 export const SCALE = 1.2; // lander body units -> px
+// World generation. The ground stays between 18 and GROUND_PEAK px up from the
+// bottom of the plane; the craft starts with its centre between START_Y px
+// down from the top, so even at its lowest start its feet clear the highest
+// possible ground (60+ px on the page's 400 px plane).
+export const GROUND_PEAK = 190;
+export const START_Y = [30, 130];
 
 // Lander geometry in body units: origin at the descent stage centre, y down.
 // FEET and HULL are the contact points; the nozzles are where thrust exits.
@@ -47,6 +53,13 @@ const smoothstep = (t) => {
   const u = clamp(t, 0, 1);
   return u * u * (3 - 2 * u);
 };
+// Like clamp, but eases into the bounds over the last `knee` of the range
+// (smooth, slope 1 where it starts), so terrain pushed past a bound rounds
+// off instead of being cut flat.
+const softClamp = (v, a, b, knee) =>
+  v < a + knee ? a + knee * Math.exp((v - a - knee) / knee)
+    : v > b - knee ? b - knee * Math.exp((b - knee - v) / knee)
+      : v;
 export const wrapAngle = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 
 // The sim is stepped at this fixed dt: with the same seed and the same input
@@ -72,16 +85,19 @@ export function createSim({ width, height, seed }) {
   }
 
   function makeWorld() {
-    const fns = [[160, 45], [60, 18], [18, 5], [6, 1.5]].map(([s, a]) => noise1d(s, a));
+    const fns = [[160, 80], [60, 28], [18, 7], [6, 2]].map(([s, a]) => noise1d(s, a));
     const ground = new Float32Array(width + 1);
-    for (let x = 0; x <= width; x++) ground[x] = height - 75 + fns.reduce((s, f) => s + f(x), 0);
+    for (let x = 0; x <= width; x++) {
+      const raw = height - 100 + fns.reduce((s, f) => s + f(x), 0);
+      ground[x] = softClamp(raw, height - GROUND_PEAK, height - 18, 25);
+    }
     const padX = rand(PAD_WIDTH / 2 + 30, width - PAD_WIDTH / 2 - 30);
-    const padY = clamp(ground[Math.round(padX)], height - 100, height - 40);
+    const padY = clamp(ground[Math.round(padX)], height - 170, height - 35);
     // Flatten the pad site and blend it into the surrounding terrain.
     for (let x = 0; x <= width; x++) {
       const d = Math.abs(x - padX) - (PAD_WIDTH / 2 + 4);
       const w = d <= 0 ? 1 : 1 - smoothstep(d / 30);
-      ground[x] = clamp(lerp(ground[x], padY, w), height - 150, height - 18);
+      ground[x] = clamp(lerp(ground[x], padY, w), height - GROUND_PEAK, height - 18);
     }
     return { ground, padX, padY };
   }
@@ -108,7 +124,7 @@ export function createSim({ width, height, seed }) {
     sim.world = makeWorld();
     sim.state = {
       x: rand(width * 0.3, width * 0.7),
-      y: 50,
+      y: rand(...START_Y),
       vx: rand(-40, 40),
       vy: 0,
       angle: 0,

@@ -31,14 +31,6 @@ module.exports = function (eleventyConfig) {
   }
   eleventyConfig.addPassthroughCopy("src/cv/*.pdf");
 
-  // Projects collection: every markdown file under src/projects/ (except
-  // the listing page itself), newest first.
-  eleventyConfig.addCollection("projects", (collectionApi) =>
-    collectionApi.getFilteredByGlob("src/projects/*.md").sort(
-      (a, b) => b.date - a.date
-    )
-  );
-
   return {
     dir: {
       input: "src",
