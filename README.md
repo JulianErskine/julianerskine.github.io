@@ -35,11 +35,6 @@ ES modules: Eleventy copies it into `_site/js/vendor/three/`, no bundler.
 and publishes it automatically; there's no separate deploy command. See
 `.github/workflows/ci.yml` for exactly what runs on every push/PR.
 
-Dependabot (`.github/dependabot.yml`) opens weekly PRs for npm packages and
-GitHub Actions; CI checks each one, review and merge as usual. The MPC's
-emsdk Docker image is deliberately left out: bump it by hand and run
-`make mpc` in the same change.
-
 ## Layout
 
 | Path | What |
