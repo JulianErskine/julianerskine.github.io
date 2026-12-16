@@ -1,25 +1,33 @@
-# Dependabot version updates. Each PR runs CI's `check` job (make lint +
-# make test), which catches a three.js bump that breaks the vendored copy
-# list in .eleventy.js.
+# Dependabot version updates. Every update, npm and GitHub Actions, majors
+# included, lands in one weekly PR (the `all` multi-ecosystem group), so
+# there is a single PR to review and merge. That PR runs CI's `check` job
+# (make lint + make test), which catches a three.js bump that breaks the
+# vendored copy list in .eleventy.js. If one bump breaks CI, comment
+# `@dependabot ignore <dependency> major version` (or minor/patch) on the
+# PR; Dependabot rebuilds it without that bump.
+#
+# Security updates (repo Settings > Advanced Security) stay off on purpose:
+# they can't join a multi-ecosystem group and would open extra PRs. Direct
+# dependencies still get fixed versions through the weekly PR.
 #
 # Not covered on purpose: tools/lander-mpc/Dockerfile (emscripten/emsdk).
 # Bumping it without re-running `make mpc` would leave the committed
 # src/js/lander/mpc/ output built by a different toolchain than the
 # Dockerfile claims; update it by hand together with a regeneration.
 version: 2
+
+multi-ecosystem-groups:
+  all:
+    schedule:
+      interval: weekly
+
 updates:
   - package-ecosystem: npm
     directory: /
-    schedule:
-      interval: weekly
-    groups:
-      npm-minor-patch:
-        update-types: [minor, patch]
+    patterns: ["*"]
+    multi-ecosystem-group: all
 
   - package-ecosystem: github-actions
     directory: /
-    schedule:
-      interval: weekly
-    groups:
-      actions:
-        patterns: ["*"]
+    patterns: ["*"]
+    multi-ecosystem-group: all
