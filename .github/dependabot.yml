@@ -1,0 +1,25 @@
+# Dependabot version updates. Each PR runs CI's `check` job (make lint +
+# make test), which catches a three.js bump that breaks the vendored copy
+# list in .eleventy.js.
+#
+# Not covered on purpose: tools/lander-mpc/Dockerfile (emscripten/emsdk).
+# Bumping it without re-running `make mpc` would leave the committed
+# src/js/lander/mpc/ output built by a different toolchain than the
+# Dockerfile claims; update it by hand together with a regeneration.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
